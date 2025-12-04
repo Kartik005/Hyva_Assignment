@@ -1,0 +1,232 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/**@var HyvaAssignment\ElectronicsProductPage\ViewModel\ProductData $viewModel */
+$viewModel = $block->getViewModel();
+if ($viewModel) {
+    $product = $viewModel->getProductData();
+} else {
+    $product = ['name' => 'Error', 'price' => '0', 'image_url' => '', 'stock_status' => '', 'sku' => ''];
+}
+?>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          opensans: ['"Open Sans"', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+
+<div class="p-4 text-slate-100 bg-slate-700">
+    Hello world
+</div>
+
+<!-- main container -->
+<div class="min-h-screen bg-gray-50 pb-20 font-opensans" x-data="{activeTab: 'more_info'}">
+    <!-- bread crumb nav -->
+    <div class="px-4 py-3 text-gray-500 flex items-center gap-1">
+        <span>Home</span>
+        <span>&gt;</span>
+        <span>Phones</span>
+        <span>&gt;</span>
+        <span class="truncate text-gray-800"><?= $block->escapeHtml($product['name']); ?></span>
+    </div>
+
+
+    <!-- image section -->
+    <div class="w-full justify-center py-4">
+        <img src="<?= $block->escapeUrl($product['image_url']) ?>"
+            alt="<?= $block->escapeHtml($product['name']) ?>"
+            class="h-64 object-contain">
+    </div>
+    <!-- dot sliders -->
+    <div class="flex justify-center gap-1">
+        <div class="w-1.5 h-1.5 rounded-full border border-gray-600"></div>
+        <div class="w-1.5 h-1.5 rounded-full border border-teal-600 bg-teal-600"></div>
+        <div class="w-1.5 h-1.5 rounded-full border border-gray-600"></div>
+        <div class="w-1.5 h-1.5 rounded-full border border-gray-600"></div>
+    </div>
+
+    <!-- name, stock, sku, price -->
+    <div class="text-[#333333]">
+        <h1 class="text-xl font-normal leading-snug"><?= $block->escapeHtml($product['name']); ?></h1>
+        <div class="text-[#5BB300]"><?= $block->escapeHtml($product['stock_status']) ?></div>
+        <div>
+            <span class="font-semibold">SKU:</span>
+            <span><?= $block->escapeHtml($product['sku']) ?></span>
+        </div>
+        <div class="text-[#EE0000] text-xl"><?= $block->escapeHtml($product['price']) ?></div>
+    </div>
+    <!-- divider -->
+    <div class="w-full m-2 border-b border-gray-300"></div>
+
+    <!-- add to wishlist -->
+    <div class="flex gap-6 text-[13px]">
+        <button class="flex items-center gap-2 hover:text-gray-800 transition">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+            </svg>
+            <span>Add to Wish List</span>
+        </button>
+        <button class="flex items-center gap-2 hover:text-gray-800 transition">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+            </svg>
+            <span>Compare</span>
+        </button>
+    </div>
+
+    <!-- short description -->
+    <ul class="mt-2 text-gray-500 space-y-1 list-disc list-inside text-xs pl-1">
+        <?php if (isset($product['short_features'])): ?>
+            <?php foreach ($product['short_features'] as $feature): ?>
+                <li><?= $block->escapeHtml($feature) ?></li>
+            <?php endforeach; ?>
+        <?php endif; ?>
+    </ul>
+
+    <!-- quantity section -->
+    <div class="pt-2 text-sm">
+        <label class="block text-gray-800 font-bold mb-2">Quantity</label>
+
+        <div class="flex items-center border border-gray-300 rounded-md w-32 h-10 bg-white px-2">
+            <button class="hover:opacity-80">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.0034 21C10.7588 21 9.58872 20.7638 8.4931 20.2915C7.39748 19.8192 6.44444 19.1782 5.63397 18.3685C4.82352 17.5588 4.18192 16.6066 3.70915 15.512C3.23638 14.4174 3 13.2479 3 12.0034C3 10.7588 3.23616 9.58872 3.70848 8.4931C4.18081 7.39748 4.82183 6.44444 5.63153 5.63398C6.44123 4.82353 7.39337 4.18192 8.48795 3.70915C9.58255 3.23638 10.7521 3 11.9966 3C13.2412 3 14.4113 3.23616 15.5069 3.70847C16.6025 4.18081 17.5556 4.82182 18.366 5.63152C19.1765 6.44122 19.8181 7.39337 20.2908 8.48795C20.7636 9.58255 21 10.7521 21 11.9966C21 13.2412 20.7638 14.4113 20.2915 15.5069C19.8192 16.6025 19.1782 17.5556 18.3685 18.366C17.5588 19.1765 16.6066 19.8181 15.512 20.2909C14.4174 20.7636 13.2479 21 12.0034 21Z" fill="#D1D5DB" />
+                    <path d="M7.5 12.5V11.5H16.5V12.5H7.5Z" fill="#333333" />
+                </svg>
+
+            </button>
+
+            <!-- <button class="w-10 h-full  hover:bg-gray-100 text-gray-600 rounded-full flex items-center justify-center text-lg">&minus;</button> -->
+
+            <input type="text" value="1" class="w-full h-full text-center text-gray-700" />
+            <!-- <button class="w-10 h-full  hover:bg-gray-100 text-gray-600 rounded-r-md flex items-center justify-center text-lg">&plus;</button> -->
+
+
+            <button class="hover:opacity-80">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Circle Background (Light Gray) -->
+                    <path d="M12.0034 21C10.7588 21 9.58872 20.7638 8.4931 20.2915C7.39748 19.8192 6.44444 19.1782 5.63397 18.3685C4.82352 17.5588 4.18192 16.6066 3.70915 15.512C3.23638 14.4174 3 13.2479 3 12.0034C3 10.7588 3.23616 9.58872 3.70848 8.4931C4.18081 7.39748 4.82183 6.44444 5.63153 5.63398C6.44123 4.82353 7.39337 4.18192 8.48795 3.70915C9.58255 3.23638 10.7521 3 11.9966 3C13.2412 3 14.4113 3.23616 15.5069 3.70847C16.6025 4.18081 17.5556 4.82182 18.366 5.63152C19.1765 6.44122 19.8181 7.39337 20.2908 8.48795C20.7636 9.58255 21 10.7521 21 11.9966C21 13.2412 20.7638 14.4113 20.2915 15.5069C19.8192 16.6025 19.1782 17.5556 18.3685 18.366C17.5588 19.1765 16.6066 19.8181 15.512 20.2909C14.4174 20.7636 13.2479 21 12.0034 21Z" fill="#D1D5DB" />
+                    <!-- Plus Symbol (Dark Gray) -->
+                    <path d="M11.5 16.5H12.5V12.5H16.5V11.5H12.5V7.5H11.5V11.5H7.5V12.5H11.5V16.5Z" fill="#333333" />
+                </svg>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- add to cart -->
+    <button class="mt-4 w-full bg-[#005B68] text-white py-3 rounded-lg text-base flex justify-center items-center gap-2 hover:bg-[#004a54] transition shadow-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+        </svg>
+        Add to cart
+    </button>
+
+    <!-- socila handles -->
+    <div class="flex gap-2 pt-2 mt-5">
+        <!-- Facebook -->
+        <a href="">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_1_2904)">
+                    <path d="M15.3004 0.900391H2.70039C1.71039 0.900391 0.900391 1.71039 0.900391 2.70039V15.3004C0.900391 16.2913 1.71039 17.1004 2.70039 17.1004H9.00039V10.8004H7.20039V8.57289H9.00039V6.72789C9.00039 4.78029 10.0912 3.41229 12.3898 3.41229L14.0125 3.41409V5.75859H12.9352C12.0406 5.75859 11.7004 6.42999 11.7004 7.05279V8.57379H14.0116L13.5004 10.8004H11.7004V17.1004H15.3004C16.2904 17.1004 17.1004 16.2913 17.1004 15.3004V2.70039C17.1004 1.71039 16.2904 0.900391 15.3004 0.900391Z" fill="#077CE8" />
+                </g>
+                <defs>
+                    <clipPath id="clip0_1_2904">
+                        <rect width="18" height="18" fill="white" />
+                    </clipPath>
+                </defs>
+            </svg>
+        </a>
+        <!-- insta -->
+        <a href="">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                <g clip-path="url(#clip0_1_2910)">
+                    <path d="M14.5 0H1.5C0.675 0 0 0.675 0 1.5V14.5C0 15.325 0.675 16 1.5 16H14.5C15.325 16 16 15.325 16 14.5V1.5C16 0.675 15.325 0 14.5 0ZM11 2.5C11 2.225 11.225 2 11.5 2H13.5C13.775 2 14 2.225 14 2.5V4.5C14 4.775 13.775 5 13.5 5H11.5C11.3675 4.99974 11.2404 4.94697 11.1467 4.85326C11.053 4.75955 11.0003 4.63253 11 4.5V2.5ZM8 5C8.78224 5.0202 9.52565 5.34513 10.0718 5.90554C10.6179 6.46595 10.9235 7.2175 10.9235 8C10.9235 8.7825 10.6179 9.53405 10.0718 10.0945C9.52565 10.6549 8.78224 10.9798 8 11C7.21776 10.9798 6.47435 10.6549 5.92822 10.0945C5.3821 9.53405 5.07647 8.7825 5.07647 8C5.07647 7.2175 5.3821 6.46595 5.92822 5.90554C6.47435 5.34513 7.21776 5.0202 8 5ZM14 13.5C14 13.775 13.775 14 13.5 14H2.5C2.36747 13.9997 2.24045 13.947 2.14674 13.8533C2.05303 13.7596 2.00026 13.6325 2 13.5V7H3.1C2.95151 7.72656 2.96652 8.47705 3.14395 9.19709C3.32139 9.91712 3.6568 10.5887 4.12587 11.163C4.59494 11.7374 5.18593 12.2002 5.85599 12.518C6.52606 12.8357 7.25842 13.0003 8 13C8.74158 13.0003 9.47394 12.8357 10.144 12.518C10.8141 12.2002 11.4051 11.7374 11.8741 11.163C12.3432 10.5887 12.6786 9.91712 12.856 9.19709C13.0335 8.47705 13.0485 7.72656 12.9 7H14V13.5Z" fill="url(#pattern0_1_2910)" />
+                </g>
+                <defs>
+                    <pattern id="pattern0_1_2910" patternContentUnits="objectBoundingBox" width="1" height="1">
+                        <use xlink:href="#image0_1_2910" transform="scale(0.0021097)" />
+                    </pattern>
+                    <clipPath id="clip0_1_2910">
+                        <rect width="16" height="16" fill="white" />
+                    </clipPath>
+                    <image id="image0_1_2910" width="474" height="474" preserveAspectRatio="none" xlink:href="data:image/jpeg;base64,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" />
+                </defs>
+            </svg>
+        </a>
+        <!-- linkedin -->
+        <a href="">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_1_2908)">
+                    <path d="M0 1.146C0 0.513 0.526 0 1.175 0H14.825C15.474 0 16 0.513 16 1.146V14.854C16 15.487 15.474 16 14.825 16H1.175C0.526 16 0 15.487 0 14.854V1.146ZM4.943 13.394V6.169H2.542V13.394H4.943ZM3.743 5.182C4.58 5.182 5.101 4.628 5.101 3.934C5.086 3.225 4.581 2.686 3.759 2.686C2.937 2.686 2.4 3.226 2.4 3.934C2.4 4.628 2.921 5.182 3.727 5.182H3.743ZM8.651 13.394V9.359C8.651 9.143 8.667 8.927 8.731 8.773C8.904 8.342 9.299 7.895 9.963 7.895C10.832 7.895 11.179 8.557 11.179 9.529V13.394H13.58V9.25C13.58 7.03 12.396 5.998 10.816 5.998C9.542 5.998 8.971 6.698 8.651 7.191V7.216H8.635C8.64031 7.20765 8.64564 7.19932 8.651 7.191V6.169H6.251C6.281 6.847 6.251 13.394 6.251 13.394H8.651Z" fill="#2A67BC" />
+                </g>
+                <defs>
+                    <clipPath id="clip0_1_2908">
+                        <rect width="16" height="16" fill="white" />
+                    </clipPath>
+                </defs>
+            </svg>
+        </a>
+
+        <!-- twitter -->
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14.973 4.0013C14.4597 4.23464 13.9064 4.38797 13.333 4.4613C13.9197 4.10797 14.373 3.54797 14.5864 2.87464C14.033 3.20797 13.4197 3.4413 12.773 3.57464C12.2464 3.0013 11.5064 2.66797 10.6664 2.66797C9.0997 2.66797 7.8197 3.94797 7.8197 5.52797C7.8197 5.75464 7.84637 5.97464 7.89303 6.1813C5.5197 6.0613 3.40637 4.9213 1.9997 3.19464C1.75303 3.61464 1.61303 4.10797 1.61303 4.62797C1.61303 5.6213 2.11303 6.5013 2.88637 7.0013C2.41303 7.0013 1.97303 6.86797 1.58637 6.66797V6.68797C1.58637 8.07464 2.57303 9.23463 3.8797 9.49463C3.46019 9.60944 3.01976 9.62541 2.59303 9.5413C2.77411 10.1096 3.12873 10.6069 3.60705 10.9633C4.08537 11.3196 4.66333 11.5171 5.2597 11.528C4.24879 12.3283 2.9957 12.7608 1.70637 12.7546C1.4797 12.7546 1.25303 12.7413 1.02637 12.7146C2.29303 13.528 3.7997 14.0013 5.41303 14.0013C10.6664 14.0013 13.553 9.6413 13.553 5.8613C13.553 5.73464 13.553 5.61463 13.5464 5.48797C14.1064 5.08797 14.5864 4.5813 14.973 4.0013Z" fill="#1DA1F2" />
+        </svg>
+
+
+    </div>
+
+    <!-- Details section -->
+    <div class="mt-8 px-4">
+        <!-- tab headers -->
+          <div class="flex items-center justify-between mb-6 text-base">
+            <button 
+                @click="activeTab = 'details'"
+                class="pb-2 font-medium transition-colors duration-200"
+                :class="activeTab === 'details' ? 'text-[#005B68] font-bold' : 'text-gray-500'">
+                Details
+            </button>
+            <button 
+                @click="activeTab = 'more_info'"
+                class="pb-2 font-medium transition-colors duration-200"
+                :class="activeTab === 'more_info' ? 'text-[#005B68] font-bold' : 'text-gray-500'">
+                More information
+            </button>
+        </div>  
+        <!-- tab content: details -->
+        <div x-show="activeTab === 'details'" class="text-gray-600 text-sm">
+            <p>Full product details would go here.</p>
+        </div>
+
+        <!-- tab content: more information -->
+
+        <div x-show="activeTab === 'more_info'" class="border border-[#D1D5DB] rounded-lg overflow-hidden text-sm">
+            <?php if (isset($product['attributes'])): ?>
+                <?php foreach ($product['attributes'] as $label => $value): ?>
+                    <div class="grid grid-cols-2 border-b last:border-0 border-gray-100">
+                        <div class="p-3 bg-white font-bold text-gray-700">
+                            <?= $block->escapeHtml($label) ?>
+                        </div>
+                        <div class="p-3 bg-white text-gray-600">
+                            <?= $block->escapeHtml($value) ?>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </div>
+    </div>
+
+
+
+
+
+
+</div>
